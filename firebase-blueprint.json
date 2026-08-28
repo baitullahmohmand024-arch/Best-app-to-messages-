@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile in the messaging app",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Secure one-time invitation link to connect two users",
+      "type": "object",
+      "properties": {
+        "createdBy": { "type": "string" },
+        "token": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "used", "expired", "cancelled"] },
+        "createdAt": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "usedBy": { "type": "string" },
+        "usedAt": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorPhotoURL": { "type": "string" }
+      },
+      "required": ["createdBy", "token", "status", "createdAt", "expiresAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-on-1 messaging conversation",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "participantDetails": { "type": "object" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string" },
+        "lastSenderId": { "type": "string" }
+      },
+      "required": ["participants", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message in a conversation",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "video", "audio"] },
+        "mediaUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["conversationId", "senderId", "createdAt", "type"]
+    }
+  }
+}

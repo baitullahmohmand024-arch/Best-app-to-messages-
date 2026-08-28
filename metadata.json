@@ -1,0 +1,6 @@
+{
+  "name": "Private Messaging",
+  "description": "A simple, private real-time messaging application with invite links and Google authentication.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
